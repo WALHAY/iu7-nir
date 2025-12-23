@@ -1,0 +1,142 @@
+\chapter{Результаты классификации методов и алгоритмов}
+
+В таблицах~\ref{tbl:res_start}--\ref{tbl:res_end} представлены итоговые результаты сравнения методов и алгоритмов нахождения неправильных заимствований.
+
+\begin{table}[H]
+	\centering
+	\small
+	\caption{Синтаксические методы и методы <<отпечатков>>}
+	\label{tab:methods_syntactic}
+	\setlength{\tabcolsep}{4pt}
+	\renewcommand{\arraystretch}{1.15}
+	\begin{tabular}{|p{5.2cm}|c|c|c|p{3.8cm}|}
+		\hline
+		\textbf{Метод / алгоритм} & \textbf{Полнота} & \textbf{Точность} & \textbf{$F$-мера} & \textbf{Источник} \\
+		\hline
+		Метод Бродера (шинглы) & --- & --- & --- & \cite{zelenkov2007} \\
+		\hline
+		Winnowing ($k$-граммы) & --- & 0.94 & --- & \cite{matec_winnowing2018} \\
+		\hline
+		Рабина--Карпа (дактилограммы) & --- & 0.91 & --- & \cite{zelenkov2007} \\
+		\hline
+		Мегашинглы\slash супершинглы & 0.36 & 0.91 & 0.51 & \cite{zelenkov2007} \\
+		\hline
+		Log Shingles & 0.39 & 0.97 & 0.56 & \cite{zelenkov2007} \\
+		\hline
+		SimHash & --- & 0.95 & --- & \cite{mdpi_fingerprint2021} \\
+		\hline
+		MinHash + LSH & --- & 0.90--0.95 & --- & \cite{mdpi_fingerprint2021} \\
+		\hline
+		MD5 (контрольная сумма) & 0.23 & 1.00 & 0.38 & \cite{zelenkov2007} \\
+		\hline
+	\end{tabular}
+	\label{tbl:res_start}
+\end{table}
+
+\begin{table}[H]
+	\centering
+	\small
+	\caption{Лексико-статистические методы}
+	\label{tab:methods_lexical}
+	\setlength{\tabcolsep}{4pt}
+	\renewcommand{\arraystretch}{1.15}
+	\begin{tabular}{|p{5.2cm}|c|c|c|p{3.8cm}|}
+		\hline
+		\textbf{Метод / алгоритм} & \textbf{Полнота} & \textbf{Точность} & \textbf{$F$-мера} & \textbf{Источник} \\
+		\hline
+		TF & 0.60 & 0.94 & 0.73 & \cite{zelenkov2007} \\
+		\hline
+		TF $\cdot$ IDF & 0.54 & 0.96 & 0.69 & \cite{zelenkov2007} \\
+		\hline
+		TF $\cdot$ RIDF & 0.59 & 0.95 & 0.73 & \cite{zelenkov2007} \\
+		\hline
+		I-Match (лексическая сигнатура) & --- & --- & --- & \cite{zelenkov2007} \\
+		\hline
+		Opt Freq (метод опорных слов) & 0.59 & 0.94 & 0.73 & \cite{zelenkov2007} \\
+		\hline
+		Lex Rand (случайные слова) & 0.50 & 0.97 & 0.66 & \cite{zelenkov2007} \\
+		\hline
+		Descr Words (описательные слова) & 0.44 & 0.77 & 0.56 & \cite{zelenkov2007} \\
+		\hline
+		Расстояние Левенштейна & --- & --- & --- & \cite{mit_levenshtein2020} \\
+		\hline
+		Long Sent (длинные предложения) & 0.84 & 0.80 & 0.82 & \cite{zelenkov2007} \\
+		\hline
+		Heavy Sent (взвешенные предложения) & 0.62 & 0.86 & 0.72 & \cite{zelenkov2007} \\
+		\hline
+	\end{tabular}
+\end{table}
+
+\begin{table}[H]
+	\centering
+	\small
+	\caption{Семантические методы}
+	\label{tab:methods_semantic}
+	\setlength{\tabcolsep}{4pt}
+	\renewcommand{\arraystretch}{1.15}
+	\begin{tabular}{|p{5.2cm}|c|c|c|p{3.8cm}|}
+		\hline
+		\textbf{Метод / алгоритм} & \textbf{Полнота} & \textbf{Точность} & \textbf{$F$-мера} & \textbf{Источник} \\
+		\hline
+		Word2Vec & --- & --- & --- & \cite{arxiv_bertembed2020} \\
+		\hline
+		fastText + TF $\cdot$ IDF & --- & --- & 0.91 & \cite{tfidf_hybrid2022} \\
+		\hline
+		GloVe & --- & --- & --- & \cite{arxiv_bertembed2020} \\
+		\hline
+		BERT / SBERT & 0.93 & --- & --- & \cite{aclan_phrase_bert2021} \\
+		\hline
+		Siamese + BERT & --- & 0.97 & --- & \cite{pmc_siamese2022} \\
+		\hline
+		LSTM + Attention & --- & --- & --- & \cite{arxiv_lstm_plag2021} \\
+		\hline
+	\end{tabular}
+\end{table}
+
+\begin{table}[H]
+	\centering
+	\small
+	\caption{Стилометрические методы}
+	\label{tab:methods_stylometry}
+	\setlength{\tabcolsep}{4pt}
+	\renewcommand{\arraystretch}{1.15}
+	\begin{tabular}{|p{5.2cm}|c|c|c|p{3.8cm}|}
+		\hline
+		\textbf{Метод / алгоритм} & \textbf{Полнота} & \textbf{Точность} & \textbf{$F$-мера} & \textbf{Источник} \\
+		\hline
+		Символьные $n$-граммы & 0.75 & 0.82 & 0.78 & \cite{char_ngram_stamatatos2013} \\
+		\hline
+		Дельта Бёрроуза & --- & 0.92 & --- & \cite{burrows_delta2002} \\
+		\hline
+	\end{tabular}
+\end{table}
+
+\begin{table}[H]
+	\centering
+	\small
+	\caption{Интринсивная детекция}
+	\label{tab:methods_intrinsic}
+	\setlength{\tabcolsep}{4pt}
+	\renewcommand{\arraystretch}{1.15}
+	\begin{tabular}{|p{5.2cm}|c|c|c|p{3.8cm}|}
+		\hline
+		\textbf{Метод / алгоритм} & \textbf{Полнота} & \textbf{Точность} & \textbf{$F$-мера} & \textbf{Источник} \\
+		\hline
+		Функция изменения стиля (style-change) & 0.68 & 0.71 & 0.69 & \cite{intrinsic_stamatatos2011} \\
+		\hline
+		Кластеризация фрагментов & --- & --- & --- & \cite{stein2011} \\
+		\hline
+		Скользящая стилометрия & --- & --- & --- & \cite{eder2016, oberreuter2013} \\
+		\hline
+		Unmasking & --- & --- & --- & \cite{koppel2007} \\
+		\hline
+	\end{tabular}
+	\label{tbl:res_end}
+\end{table}
+
+Примечания:
+\begin{itemize}
+	\item прочерки (---) означают отсутствие опубликованных данных;
+	\item данные собраны из различных исследований на разных датасетах (РОМИП, PAN-PC-11, арабские корпуса);
+	\item метрики могут различаться в зависимости от языка, размера корпуса и типа плагиата.
+\end{itemize}
