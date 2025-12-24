@@ -1,12 +1,14 @@
 \include{preambula}
 
 \begin{document}
-	%\includepdf{title}
-	\include{referat}
+	\includepdf{title}
 	
 	\setcounter{page}{3}
 	
-	\def\contentsname{\begin{center}СОДЕРЖАНИЕ\end{center}}
+	\include{referat}
+	
+	\vspace*{-3.2cm}
+	\def\contentsname{\begin{center}\LARGE СОДЕРЖАНИЕ\end{center}}
 	\tableofcontents
 	
 	\include{intro}
@@ -17,6 +19,6 @@
 	\include{results}
 	\include{conclusion}
 	
-	\def\bibname{\begin{center}\Large СПИСОК ИСПОЛЬЗОВАННЫХ ИСТОЧНИКОВ\end{center}}
+	\def\bibname{\LARGE СПИСОК ИСПОЛЬЗОВАННЫХ ИСТОЧНИКОВ}
 	\include{links}
 \end{document}
